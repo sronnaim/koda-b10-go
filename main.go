@@ -1,53 +1,52 @@
 package main
 
 import (
-	"bufio"
 	"errors"
 	"fmt"
 	"math"
-	"os"
-	"strconv"
+	"slices"
 	"strings"
 )
 
 const phi float32 = math.Phi
 
 func main() {
-  scanner := bufio.NewScanner(os.Stdin)
+  // scanner := bufio.NewScanner(os.Stdin)
 
-  prompt := fmt.Sprintf("Available command:\ncircle [Radius]\ntriangle [Level]\nexit\n> ")
+  // prompt := fmt.Sprintf("Available command:\ncircle [Radius]\ntriangle [Level]\nexit\n> ")
 
-  for fmt.Printf(prompt); scanner.Scan(); fmt.Printf(prompt) {
-    input := strings.Split(scanner.Text(), " ")
+  // for fmt.Printf(prompt); scanner.Scan(); fmt.Printf(prompt) {
+  //   input := strings.Split(scanner.Text(), " ")
 
-    cmd := input[0]
-    arg := input[1]
+  //   cmd := input[0]
+  //   arg := input[1]
 
-    if cmd == "circle" {
-      if i, err := strconv.Atoi(arg); err != nil {
-        fmt.Println(fmt.Errorf("Please provide a valid integer"));
-        break
-      } else {
-        fmt.Println(getCircleAreaAndCircum(uint(i)))
-      }
-    } else if cmd == "triangle" {
-      if i, err := strconv.Atoi(arg); err != nil {
-        fmt.Println(fmt.Errorf("Please provide a valid integer"));
-        break
-      } else {
-        if tri, err := createTriangle(uint8(i)); err != nil {
-          fmt.Println(err)
-          break
-        } else {
-          fmt.Println(tri)
-        }
-      }
-    } else if cmd == "exit" {
-      break
-    } else {
-      fmt.Println("Unknown command")
-    }
-  }
+  //   if cmd == "circle" {
+  //     if i, err := strconv.Atoi(arg); err != nil {
+  //       fmt.Println(fmt.Errorf("Please provide a valid integer"));
+  //       break
+  //     } else {
+  //       fmt.Println(getCircleAreaAndCircum(uint(i)))
+  //     }
+  //   } else if cmd == "triangle" {
+  //     if i, err := strconv.Atoi(arg); err != nil {
+  //       fmt.Println(fmt.Errorf("Please provide a valid integer"));
+  //       break
+  //     } else {
+  //       if tri, err := createTriangle(uint8(i)); err != nil {
+  //         fmt.Println(err)
+  //         break
+  //       } else {
+  //         fmt.Println(tri)
+  //       }
+  //     }
+  //   } else if cmd == "exit" {
+  //     break
+  //   } else {
+  //     fmt.Println("Unknown command")
+  //   }
+  // }
+  runMinitask3()
 }
 
 func getCircleAreaAndCircum(r uint) (area, circum float32) {
@@ -81,4 +80,25 @@ func createTriangle(level uint8) (string, error) {
   }
 
   return strings.TrimSpace(triangle), nil
+}
+
+func insertNext(value int, src []int, target int) ([]int, error) {
+  targetIdx := slices.Index(src, target)
+
+  if targetIdx == -1 {
+    return nil, fmt.Errorf("Target could not be found on the slice")
+  }
+
+  return slices.Concat(src[:targetIdx + 1], []int{value}, src[targetIdx + 1:]), nil
+}
+
+func runMinitask3() {
+  scores := []int{50, 75, 66, 20, 32, 90}
+  if new, err := insertNext(88, scores, 66); err != nil {
+    fmt.Println(err)
+    return
+  } else {
+    fmt.Println(new)
+  }
+
 }
