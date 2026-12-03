@@ -1,28 +1,29 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"math"
+)
+
+const phi float32 = math.Phi
 
 func main() {
-  printAreaAndCircum(67)
+  r := 67
+  area, circum := getCircleAreaAndCircum((r))
+  fmt.Printf("Area: %.2f\nCircumference: %.2f\n", area, circum)
 }
 
-func printAreaAndCircum(r int) {
-  fmt.Printf("Area: %.2f\n", calcArea((r)))
-  fmt.Printf("Circumference: %.2f\n", calcCircum((r)))
+func getCircleAreaAndCircum(r int) (area, circum float32) {
+  area = calcCircleArea(r)
+  circum = calcCircleCircum(r)
+
+  return area, circum
 }
 
-func calcArea(r int) float32 {
-    if r % 7 == 0 {
-    return float32(r * r * 22) / 7
-  } else {
-    return (3.14 * float32(r) * float32(r))
-  }
+func calcCircleArea(r int) float32 {
+  return (phi * float32(r) * float32(r))
 }
 
-func calcCircum(r int) float32 {
-  if r % 7 == 0 {
-    return float32((2 * 22 * r) / 7)
-  } else {
-    return (2.0 * 3.14 * float32(r))
-  }
+func calcCircleCircum(r int) float32 {
+  return (2.0 * phi * float32(r))
 }
