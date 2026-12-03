@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"math"
 )
@@ -8,9 +9,9 @@ import (
 const phi float32 = math.Phi
 
 func main() {
-  r := 67
-  area, circum := getCircleAreaAndCircum((r))
-  fmt.Printf("Area: %.2f\nCircumference: %.2f\n", area, circum)
+  if err := printTriangle(5); err != nil {
+    fmt.Println(err.Error())
+  }
 }
 
 func getCircleAreaAndCircum(r int) (area, circum float32) {
@@ -26,4 +27,19 @@ func calcCircleArea(r int) float32 {
 
 func calcCircleCircum(r int) float32 {
   return (2.0 * phi * float32(r))
+}
+
+func printTriangle(level uint8) error {
+  if level < 3 {
+    return errors.New("Min. 3 levels")
+  }
+
+  for i := range level {
+    for range level - i {
+      fmt.Print("* ")
+    }
+    fmt.Println("")
+  }
+
+  return nil
 }
