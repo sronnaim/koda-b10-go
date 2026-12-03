@@ -14,8 +14,9 @@ import (
 const phi float32 = math.Phi
 
 func main() {
-  runMinitask2()
+  // runMinitask2()
   // runMinitask3()
+  runMinitask4()
 }
 
 func getCircleAreaAndCircum(r uint) (area, circum float32) {
@@ -59,6 +60,20 @@ func insertNext(value int, src []int, target int) ([]int, error) {
   }
 
   return slices.Concat(src[:targetIdx + 1], []int{value}, src[targetIdx + 1:]), nil
+}
+
+type Education struct {
+  orgName string
+  programName string
+}
+
+type Profile struct {
+  name string
+  imageUrl string
+  email string
+  age uint8
+  isMarried bool
+  education []Education
 }
 
 func runMinitask2() {
@@ -118,5 +133,30 @@ func runMinitask3() {
       fmt.Println("================================")
     }
   }
-  
+}
+
+func runMinitask4() {
+  user1 := Profile{
+    name: "Yusron",
+    imageUrl: "https://picsum.photos/id/177/2515/1830",
+    email: "yusron.ibnunaim@gmail.com",
+    age: 25,
+    isMarried: false,
+    education: []Education{
+      {
+        orgName: "SMAN 31 Jakarta",
+        programName: "MIPA",
+      },
+      {
+        orgName: "UNJ",
+        programName: "French Second Language Education",
+      },
+    },
+  }
+
+  users := []Profile{user1}
+
+  for _, u := range users {
+    fmt.Println(u)
+  }
 }
