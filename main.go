@@ -9,6 +9,8 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+
+	"github.com/sronnaim/koda-b10-go/internal/minitask5"
 )
 
 const phi float32 = math.Phi
@@ -16,7 +18,8 @@ const phi float32 = math.Phi
 func main() {
   // runMinitask2()
   // runMinitask3()
-  runMinitask4()
+  // runMinitask4()
+  minitask5.Run()
 }
 
 func getCircleAreaAndCircum(r uint) (area, circum float32) {
