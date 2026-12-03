@@ -1,45 +1,84 @@
 package main
 
 import (
+	"bufio"
 	"errors"
 	"fmt"
 	"math"
+	"os"
+	"strconv"
+	"strings"
 )
 
 const phi float32 = math.Phi
 
 func main() {
-  if err := printTriangle(5); err != nil {
-    fmt.Println(err.Error())
+  scanner := bufio.NewScanner(os.Stdin)
+
+  prompt := fmt.Sprintf("Available command:\ncircle [Radius]\ntriangle [Level]\nexit\n> ")
+
+  for fmt.Printf(prompt); scanner.Scan(); fmt.Printf(prompt) {
+    input := strings.Split(scanner.Text(), " ")
+
+    cmd := input[0]
+    arg := input[1]
+
+    if cmd == "circle" {
+      if i, err := strconv.Atoi(arg); err != nil {
+        fmt.Println(fmt.Errorf("Please provide a valid integer"));
+        break
+      } else {
+        fmt.Println(getCircleAreaAndCircum(uint(i)))
+      }
+    } else if cmd == "triangle" {
+      if i, err := strconv.Atoi(arg); err != nil {
+        fmt.Println(fmt.Errorf("Please provide a valid integer"));
+        break
+      } else {
+        if tri, err := createTriangle(uint8(i)); err != nil {
+          fmt.Println(err)
+          break
+        } else {
+          fmt.Println(tri)
+        }
+      }
+    } else if cmd == "exit" {
+      break
+    } else {
+      fmt.Println("Unknown command")
+    }
   }
 }
 
-func getCircleAreaAndCircum(r int) (area, circum float32) {
+func getCircleAreaAndCircum(r uint) (area, circum float32) {
   area = calcCircleArea(r)
   circum = calcCircleCircum(r)
 
   return area, circum
 }
 
-func calcCircleArea(r int) float32 {
+func calcCircleArea(r uint) float32 {
   return (phi * float32(r) * float32(r))
 }
 
-func calcCircleCircum(r int) float32 {
+func calcCircleCircum(r uint) float32 {
   return (2.0 * phi * float32(r))
 }
 
-func printTriangle(level uint8) error {
+func createTriangle(level uint8) (string, error) {
   if level < 3 {
-    return errors.New("Min. 3 levels")
+    return "", errors.New("Min. 3 levels")
   }
+
+  triangle := ""
 
   for i := range level {
+    row := ""
     for range level - i {
-      fmt.Print("* ")
+      row = fmt.Sprintf("%s* ", row)
     }
-    fmt.Println("")
+    triangle = fmt.Sprintf("%s\n%s", triangle, row)
   }
 
-  return nil
+  return strings.TrimSpace(triangle), nil
 }
