@@ -66,17 +66,17 @@ func NewFakeGateway() *FakeGateway {
 }
 
 func (f *FakeGateway) Pay(amounts []int64) error {
-  total := int64(0)
+  f.total = int64(0)
 
   for _, amount := range amounts {
-    total += amount
+    f.total += amount
   }
 
-  if total <= 0 {
+  if f.total <= 0 {
+    
     return fmt.Errorf("total amounts cannot be equal or lower than 0")
   }
 
-  f.total = total
   return nil
 }
 

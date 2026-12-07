@@ -1,5 +1,7 @@
 package minitask8
 
+import "fmt"
+
 func HandlePayment() {
   small := []int64{
       1000, 2000, 5000, 7500, 10000,
@@ -27,11 +29,14 @@ func HandlePayment() {
   fakeGateway := NewFakeGateway()
 
   invoices := [][]int64{small, medium, large, largeInvalid}
-  gateways := []IPaymentGateway{bankGateway, onlineGateway, fakeGateway}
 
   for _, i := range invoices {
-    for _, g := range gateways {
-      PayWithGateway(i, g)
+    PayWithGateway(i, bankGateway)
+    PayWithGateway(i, onlineGateway)
+    PayWithGateway(i, fakeGateway)
+
+    if fakeGateway.total >= 0 {
+      fmt.Printf("Fake payment successfull, total paid: %d\n", fakeGateway.total)
     }
   }
 }
