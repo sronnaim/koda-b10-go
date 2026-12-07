@@ -23,3 +23,7 @@ Write a function to filter name matches
 ## Minitask 6
 
 Read filepaths, return error on invalid paths and throw panic on not files, handle both appropriately
+
+## Minitask 7
+
+Methods creation
