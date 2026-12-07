@@ -2,7 +2,7 @@ package minitask8
 
 import "fmt"
 
-type IPaymentProvider interface {
+type IPaymentGateway interface {
   Pay([]int64) error
 }
 
@@ -10,13 +10,13 @@ type BankGateway struct {
   accountNumber string
 }
 
-func NewBankGateway(accountNumber string) BankGateway {
-  return BankGateway{
+func NewBankGateway(accountNumber string) *BankGateway {
+  return &BankGateway{
     accountNumber: accountNumber,
   }
 }
 
-func (b BankGateway) Pay(amounts []int64) error {
+func (b *BankGateway) Pay(amounts []int64) error {
   total := int64(0)
 
   for _, amount := range amounts {
@@ -36,13 +36,13 @@ type OnlineGateway struct {
   pocketNumber string
 }
 
-func NewOnlineGateway(pocketNumber string) OnlineGateway {
-  return OnlineGateway{
+func NewOnlineGateway(pocketNumber string) *OnlineGateway {
+  return &OnlineGateway{
     pocketNumber: pocketNumber,
   }
 }
 
-func (o OnlineGateway) Pay(amounts []int64) error {
+func (o *OnlineGateway) Pay(amounts []int64) error {
   total := int64(0)
 
   for _, amount := range amounts {
@@ -57,7 +57,30 @@ func (o OnlineGateway) Pay(amounts []int64) error {
   return nil
 }
 
-func PayWithProvider(amounts []int64, p IPaymentProvider)  {
+type FakeGateway struct {
+  total int64
+}
+
+func NewFakeGateway() *FakeGateway {
+  return &FakeGateway{}
+}
+
+func (f *FakeGateway) Pay(amounts []int64) error {
+  total := int64(0)
+
+  for _, amount := range amounts {
+    total += amount
+  }
+
+  if total <= 0 {
+    return fmt.Errorf("total amounts cannot be equal or lower than 0")
+  }
+
+  f.total = total
+  return nil
+}
+
+func PayWithGateway(amounts []int64, p IPaymentGateway)  {
   if err := p.Pay(amounts); err != nil {
     fmt.Printf("Payment failed: %s\n", err.Error())
   }

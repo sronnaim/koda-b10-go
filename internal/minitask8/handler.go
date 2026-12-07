@@ -24,13 +24,14 @@ func HandlePayment() {
 
   bankGateway := NewBankGateway("111679")
   onlineGateway := NewOnlineGateway("123456987")
+  fakeGateway := NewFakeGateway()
 
   invoices := [][]int64{small, medium, large, largeInvalid}
-  gateways := []IPaymentProvider{bankGateway, onlineGateway}
+  gateways := []IPaymentGateway{bankGateway, onlineGateway, fakeGateway}
 
   for _, i := range invoices {
     for _, g := range gateways {
-      PayWithProvider(i, g)
+      PayWithGateway(i, g)
     }
   }
 }
