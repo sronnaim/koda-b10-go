@@ -10,13 +10,14 @@ import (
 	"github.com/sronnaim/koda-b10-go/internal/minitask3"
 	"github.com/sronnaim/koda-b10-go/internal/minitask4"
 	"github.com/sronnaim/koda-b10-go/internal/minitask5"
+	"github.com/sronnaim/koda-b10-go/internal/minitask6"
 	"github.com/sronnaim/koda-b10-go/internal/utils"
 )
 
 func main() {
   s := bufio.NewScanner(os.Stdin)
 
-  prompt := fmt.Sprintf("Available command:\n1 [Radius]\tPrints circle area and circumference\n2 [Level]\tPrints a triangle of n level\n3\t\tPrints scores\n4\t\tPrints profile\n5\t\tPrints search result\nexit\t\tExits this program\nhelp\t\tPrints usage\n")
+  prompt := fmt.Sprintf("Available command:\n1 [Radius]\tPrints circle area and circumference\n2 [Level]\tPrints a triangle of n level\n3\t\tPrints scores\n4\t\tPrints profile\n5\t\tPrints search result\n6\t\tPrints ReadFile\nexit\t\tExits this program\nhelp\t\tPrints usage\n")
 
   for fmt.Printf(fmt.Sprintf("%s> ", prompt)); s.Scan(); fmt.Print("> ") {
     cmd, args := utils.ParseInput(s.Text())
@@ -46,6 +47,8 @@ func main() {
         minitask4.HandleProfile()
       case "5":
         minitask5.HandleSearch()
+      case "6":
+        minitask6.HandleReadFile()
       case "help":
         fmt.Printf(prompt)
       default: 
