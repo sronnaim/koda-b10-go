@@ -27,3 +27,7 @@ Read filepaths, return error on invalid paths and throw panic on not files, hand
 ## Minitask 7
 
 Methods creation
+
+## Minitask 8
+
+Payment interface
