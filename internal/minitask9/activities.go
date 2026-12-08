@@ -19,7 +19,7 @@ func Breakfast() {
 
 func TakeCoffe() {
 	fmt.Println("Preparing coffe...")
-	time.Sleep(7 * 100 * time.Millisecond)
+	time.Sleep(8 * 100 * time.Millisecond)
 	fmt.Println("Coffe is ready, taking coffee!")
 }
 

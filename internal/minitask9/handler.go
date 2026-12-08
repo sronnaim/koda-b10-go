@@ -2,22 +2,18 @@ package minitask9
 
 import (
 	"fmt"
-	"sync"
 )
 
 func HandleRoutine() {
-	var wg sync.WaitGroup
+	myRoutine := NewRoutine([]Activity{
+		{mode: "sync", fn: MakeBed},
+		{fn: Breakfast},
+		{fn: TakeCoffe},
+		{mode: "sync", fn: Shower},
+		{fn: WarmUpVehicle},
+		{fn: DressUp},
+	})
 
-	MakeBed()
-
-	wg.Go(Breakfast)
-	wg.Go(TakeCoffe)
-	wg.Go(Shower)
-	wg.Wait()
-
-	wg.Go(WarmUpVehicle)
-	wg.Go(DressUp)
-	wg.Wait()
-
+	myRoutine.Run()
 	fmt.Println("All is ready! Going off to work...")
 }
