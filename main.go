@@ -57,7 +57,7 @@ func main() {
 		case "8":
 			minitask8.HandlePayment()
 		case "9":
-			minitask9.HandleRoutine()
+			minitask9.HandleMinitask9()
 		case "help":
 			fmt.Printf(prompt)
 		default:

@@ -1,6 +1,8 @@
-package minitask9
+package routine
 
-import "sync"
+import (
+	"sync"
+)
 
 type Activity struct {
 	mode string
@@ -24,7 +26,7 @@ func NewRoutine(activities []Activity) Routine {
 	}
 }
 
-func (r Routine) Run() {
+func (r Routine) RunWg() {
 	var wg sync.WaitGroup
 
 	for _, a := range r.activities {
@@ -35,4 +37,27 @@ func (r Routine) Run() {
 	}
 
 	wg.Wait()
+}
+
+func (r Routine) RunCh() {
+	ch := make(chan bool)
+
+	for i, a := range r.activities {
+		go func() {
+			a.fn()
+
+			if a.mode == "sync" {
+				ch <- true
+			}
+
+			if i == len(r.activities)-1 {
+				close(ch)
+			}
+		}()
+
+		if a.mode == "sync" {
+			<-ch
+		}
+	}
+
 }

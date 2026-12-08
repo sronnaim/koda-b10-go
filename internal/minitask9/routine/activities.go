@@ -1,4 +1,4 @@
-package minitask9
+package routine
 
 import (
 	"fmt"
