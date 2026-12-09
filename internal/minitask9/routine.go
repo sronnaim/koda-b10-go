@@ -1,6 +1,7 @@
-package routine
+package minitask9
 
 import (
+	"fmt"
 	"sync"
 )
 
@@ -39,25 +40,16 @@ func (r Routine) RunWg() {
 	wg.Wait()
 }
 
-func (r Routine) RunCh() {
-	ch := make(chan bool)
+func RunRoutine() {
+	myRoutine := NewRoutine([]Activity{
+		{mode: "sync", fn: MakeBed},
+		{fn: Breakfast},
+		{fn: TakeCoffe},
+		{mode: "sync", fn: Shower},
+		{fn: WarmUpVehicle},
+		{fn: DressUp},
+	})
 
-	for i, a := range r.activities {
-		go func() {
-			a.fn()
-
-			if a.mode == "sync" {
-				ch <- true
-			}
-
-			if i == len(r.activities)-1 {
-				close(ch)
-			}
-		}()
-
-		if a.mode == "sync" {
-			<-ch
-		}
-	}
-
+	myRoutine.RunWg()
+	fmt.Println("All is ready! Going off to work...")
 }

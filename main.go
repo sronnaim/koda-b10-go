@@ -6,6 +6,7 @@ import (
 	"os"
 
 	"github.com/sronnaim/koda-b10-go/internal/minitask1"
+	"github.com/sronnaim/koda-b10-go/internal/minitask10"
 	"github.com/sronnaim/koda-b10-go/internal/minitask2"
 	"github.com/sronnaim/koda-b10-go/internal/minitask3"
 	"github.com/sronnaim/koda-b10-go/internal/minitask4"
@@ -20,7 +21,7 @@ import (
 func main() {
 	s := bufio.NewScanner(os.Stdin)
 
-	prompt := fmt.Sprintf("Available command:\n1 [Radius]\tPrints circle area and circumference\n2 [Level]\tPrints a triangle of n level\n3\t\tPrints scores\n4\t\tPrints profile\n5\t\tPrints search result\n6\t\tPrints ReadFile\n7\t\tPrints Person\n8\t\tPrints Payments\n9\t\tSimulate concurrency\nexit\t\tExits this program\nhelp\t\tPrints usage\n")
+	prompt := fmt.Sprintf("Available command:\n1 [Radius]\tPrints circle area and circumference\n2 [Level]\tPrints a triangle of n level\n3\t\tPrints scores\n4\t\tPrints profile\n5\t\tPrints search result\n6\t\tPrints ReadFile\n7\t\tPrints Person\n8\t\tPrints Payments\n9\t\tSimulate routine\n10\t\tSimulate whiteboard\nexit\t\tExits this program\nhelp\t\tPrints usage\n")
 
 	for fmt.Printf(fmt.Sprintf("%s> ", prompt)); s.Scan(); fmt.Print("> ") {
 		cmd, args := utils.ParseInput(s.Text())
@@ -57,7 +58,9 @@ func main() {
 		case "8":
 			minitask8.HandlePayment()
 		case "9":
-			minitask9.HandleMinitask9()
+			minitask9.HandleRoutine()
+		case "10":
+			minitask10.HandleWhiteboard()
 		case "help":
 			fmt.Printf(prompt)
 		default:

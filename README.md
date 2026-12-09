@@ -31,3 +31,7 @@ Methods creation
 ## Minitask 8
 
 Payment interface
+
+## Minitask 9
+
+Routine and whiteboard on goroutines

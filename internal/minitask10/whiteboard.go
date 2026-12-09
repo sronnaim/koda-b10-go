@@ -1,4 +1,4 @@
-package whiteboard
+package minitask10
 
 import "fmt"
 
@@ -41,4 +41,8 @@ func RunWhiteboard() {
 	}()
 
 	ReadAll(wb)
+}
+
+func RunWhiteboardMtx() {
+
 }
